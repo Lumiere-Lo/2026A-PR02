@@ -16,7 +16,7 @@ Les noms et le partage ci-dessous sont à décider par le vrai binôme. Les diap
 1. Installer les dépendances et lancer `python -m streamlit run main.py` avant l'exposé.
 2. Ouvrir les onglets du navigateur et `rapports/exploration.png`; fermer les autres applications inutiles.
 3. Essayer les deux profils et la saisie invalide. Ne pas réentraîner pendant la présentation.
-4. Garder les figures d'exploration et de confusion ainsi que la maquette disponibles hors ligne. Pour un plan B reproduisant exactement la démo, le binôme doit aussi enregistrer trois captures de son application : résultat courant, saisie invalide et historique.
+4. Ouvrir [DEMO_SECOURS.pdf](DEMO_SECOURS.pdf) hors ligne : deux profils, scores calculés, erreur de saisie, vérification de l'historique et graphique. Ce support statique n'est pas une capture de l'application et ne remplace pas la démonstration en direct. Le binôme peut le compléter par trois captures réelles sur son ordinateur : résultat courant, saisie invalide et historique.
 5. Répéter avec un chronomètre et ajuster pour 5 minutes, sans lire tout le README.
 
 ## Questions à savoir expliquer

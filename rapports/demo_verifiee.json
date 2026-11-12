@@ -1,0 +1,29 @@
+{
+  "modele_sha256": "0265b525166472fd5ad51a3ea905a6b478c96d17f8d9bb886c9ec3644c63fe6c",
+  "courant": {
+    "classe": 0,
+    "score_panne": 0.06566539610339313,
+    "valeurs": {
+      "Type": "M",
+      "Air temperature [K]": 302.0,
+      "Process temperature [K]": 310.9,
+      "Rotational speed [rpm]": 1456,
+      "Torque [Nm]": 47.2,
+      "Tool wear [min]": 54
+    }
+  },
+  "panne": {
+    "classe": 1,
+    "score_panne": 0.8917745603426706,
+    "valeurs": {
+      "Type": "L",
+      "Air temperature [K]": 302.4,
+      "Process temperature [K]": 310.2,
+      "Rotational speed [rpm]": 1351,
+      "Torque [Nm]": 45.1,
+      "Tool wear [min]": 168
+    }
+  },
+  "erreur_observee": "Température de l'air (K) : la saisie doit être numérique.",
+  "lignes_historique": 2
+}

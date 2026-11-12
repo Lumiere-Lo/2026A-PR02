@@ -36,10 +36,11 @@ def figure_importances(importances: dict[str, float]) -> Figure:
     fig = Figure(figsize=(6.2, 3.6), layout="constrained")
     ax = fig.subplots()
     ax.barh([LIBELLES.get(nom, nom) for nom, _ in ordre],
-            [valeur for _, valeur in ordre], color=VIOLET, height=0.62)
+            [valeur for _, valeur in ordre], color=VIOLET, height=0.62, label="Importance globale")
     ax.set(title="Variables utilisées par le modèle", xlabel="Importance relative (somme = 1)",
            ylabel="Variable d'entrée")
     ax.spines[["top", "right"]].set_visible(False)
+    ax.legend(loc="lower right", frameon=False)
     return fig
 
 
