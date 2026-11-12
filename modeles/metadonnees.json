@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "nom": "ATELIER",
+  "cible": "Machine failure",
+  "colonnes": [
+    "Type",
+    "Air temperature [K]",
+    "Process temperature [K]",
+    "Rotational speed [rpm]",
+    "Torque [Nm]",
+    "Tool wear [min]"
+  ],
+  "variables": [
+    {
+      "nom": "Type",
+      "libelle": "Qualité du produit",
+      "type": "categorielle",
+      "choix": [
+        "H",
+        "L",
+        "M"
+      ],
+      "defaut": "M",
+      "aide": "L : faible, M : moyenne, H : élevée. Il s'agit de qualité produit."
+    },
+    {
+      "nom": "Air temperature [K]",
+      "libelle": "Température de l'air (K)",
+      "type": "numerique",
+      "minimum": 295.3,
+      "maximum": 304.5,
+      "defaut": 300.1,
+      "entier": false,
+      "aide": "Intervalle observé dans les données d'entraînement."
+    },
+    {
+      "nom": "Process temperature [K]",
+      "libelle": "Température du procédé (K)",
+      "type": "numerique",
+      "minimum": 305.7,
+      "maximum": 313.8,
+      "defaut": 310.1,
+      "entier": false,
+      "aide": "Intervalle observé dans les données d'entraînement."
+    },
+    {
+      "nom": "Rotational speed [rpm]",
+      "libelle": "Vitesse de rotation (tr/min)",
+      "type": "numerique",
+      "minimum": 1168.0,
+      "maximum": 2886.0,
+      "defaut": 1503.0,
+      "entier": true,
+      "aide": "Intervalle observé dans les données d'entraînement."
+    },
+    {
+      "nom": "Torque [Nm]",
+      "libelle": "Couple (N·m)",
+      "type": "numerique",
+      "minimum": 3.8,
+      "maximum": 76.6,
+      "defaut": 40.1,
+      "entier": false,
+      "aide": "Intervalle observé dans les données d'entraînement."
+    },
+    {
+      "nom": "Tool wear [min]",
+      "libelle": "Usure de l'outil (min)",
+      "type": "numerique",
+      "minimum": 0.0,
+      "maximum": 253.0,
+      "defaut": 107.0,
+      "entier": true,
+      "aide": "Intervalle observé dans les données d'entraînement."
+    }
+  ],
+  "classes": {
+    "0": "Aucune panne simulée détectée",
+    "1": "Profil de panne simulée détecté"
+  },
+  "modele": "Forêt aléatoire",
+  "graine": 42,
+  "parametres": {
+    "n_estimators": 160,
+    "max_depth": 8,
+    "min_samples_leaf": 2,
+    "class_weight": "balanced_subsample"
+  },
+  "metriques": {
+    "f1": 0.6455696202531646,
+    "exactitude": 0.972,
+    "precision": 0.5666666666666667,
+    "rappel": 0.75,
+    "confusion": [
+      [
+        1893,
+        39
+      ],
+      [
+        17,
+        51
+      ]
+    ]
+  },
+  "reference": {
+    "f1": 0.0,
+    "exactitude": 0.966,
+    "precision": 0.0,
+    "rappel": 0.0,
+    "confusion": [
+      [
+        1932,
+        0
+      ],
+      [
+        68,
+        0
+      ]
+    ]
+  },
+  "partition": {
+    "entrainement": 8000,
+    "test": 2000,
+    "pannes_test": 68,
+    "stratifiee": true
+  },
+  "versions": {
+    "python": "3.12.14",
+    "sklearn": "1.8.0",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3"
+  },
+  "bilan": {
+    "lignes_initiales": 10000,
+    "lignes_conservees": 10000,
+    "lignes_incompletes_retirees": 0,
+    "valeurs_manquantes_brutes": 0,
+    "doublons_complets": 0,
+    "doublons_entrees_cible": 0,
+    "types_initiaux": {
+      "UDI": "int64",
+      "Product ID": "object",
+      "Type": "object",
+      "Air temperature [K]": "float64",
+      "Process temperature [K]": "float64",
+      "Rotational speed [rpm]": "int64",
+      "Torque [Nm]": "float64",
+      "Tool wear [min]": "int64",
+      "Machine failure": "int64",
+      "TWF": "int64",
+      "HDF": "int64",
+      "PWF": "int64",
+      "OSF": "int64",
+      "RNF": "int64"
+    },
+    "atypiques_iqr_conserves": {
+      "Air temperature [K]": 0,
+      "Process temperature [K]": 0,
+      "Rotational speed [rpm]": 418,
+      "Torque [Nm]": 69,
+      "Tool wear [min]": 0
+    },
+    "classes": {
+      "0": 9661,
+      "1": 339
+    },
+    "categories": {
+      "L": 6000,
+      "M": 2997,
+      "H": 1003
+    },
+    "colonnes_exclues": [
+      "UDI",
+      "Product ID",
+      "TWF",
+      "HDF",
+      "PWF",
+      "OSF",
+      "RNF"
+    ]
+  },
+  "importances": {
+    "Type": 0.01867268224493423,
+    "Air temperature [K]": 0.09359998769653469,
+    "Process temperature [K]": 0.0588340586290347,
+    "Rotational speed [rpm]": 0.3293365821944262,
+    "Torque [Nm]": 0.3008200390346652,
+    "Tool wear [min]": 0.1987366502004049
+  },
+  "exemples": {
+    "courant": {
+      "Type": "M",
+      "Air temperature [K]": 302.0,
+      "Process temperature [K]": 310.9,
+      "Rotational speed [rpm]": 1456.0,
+      "Torque [Nm]": 47.2,
+      "Tool wear [min]": 54.0
+    },
+    "panne": {
+      "Type": "L",
+      "Air temperature [K]": 302.4,
+      "Process temperature [K]": 310.2,
+      "Rotational speed [rpm]": 1351.0,
+      "Torque [Nm]": 45.1,
+      "Tool wear [min]": 168.0
+    }
+  },
+  "donnees_sha256": "dc6630cd9b1f0f853922fad78a1b6436570d3f1ec863f1dd5c4340ac56bc8a8e",
+  "limites": [
+    "Données synthétiques : aucune validation sur des machines réelles.",
+    "Test aléatoire issu de la même série : ce score ne mesure pas une prévision future.",
+    "Le score de panne est non calibré; ce n'est pas une probabilité réelle garantie.",
+    "Des pannes restent imprévisibles et des fausses alertes sont possibles."
+  ],
+  "modele_sha256": "0265b525166472fd5ad51a3ea905a6b478c96d17f8d9bb886c9ec3644c63fe6c"
+}
