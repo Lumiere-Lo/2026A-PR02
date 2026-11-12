@@ -10,7 +10,7 @@ from sklearn.model_selection import train_test_split
 
 from src.chemins import DOSSIER_MODELES, DOSSIER_RAPPORTS, CSV_DONNEES
 from src.donnees import JeuDeDonnees, CARACTERISTIQUES, CIBLE
-from src.entrainement import creer_pipeline, agreger_importances, evaluer
+from src.entrainement import creer_pipeline, agreger_importances, evaluer, entrainer
 from src.exceptions import ModeleError, DonneeInvalideError
 from src.fichiers import lire_json
 from src.modele import Modele
@@ -87,3 +87,26 @@ def test_entrainement_pipeline_sur_donnees_connues():
     assert set(pipeline.feature_names_in_) == set(CARACTERISTIQUES)
     assert sum(agreger_importances(pipeline).values()) == pytest.approx(1)
     assert evaluer(np.array([0, 1]), np.array([0, 1]))["f1"] == pytest.approx(1)
+
+
+def test_entrainement_reproduit_les_predictions(tmp_path, modele):
+    """Un entraînement neuf redonne les sorties du test, avec les mêmes données et paramètres."""
+    rapports = str(tmp_path / "rapports")
+    meta = entrainer(CSV_DONNEES, str(tmp_path / "modeles"), rapports)
+    assert meta["metriques"]["f1"] == pytest.approx(modele.metadonnees["metriques"]["f1"])
+    with open(os.path.join(rapports, "predictions_test.csv"), encoding="utf-8") as f:
+        nouveau = pd.read_csv(f)
+    with open(os.path.join(DOSSIER_RAPPORTS, "predictions_test.csv"), encoding="utf-8") as f:
+        livre = pd.read_csv(f)
+    pd.testing.assert_frame_equal(nouveau, livre)
+
+
+@pytest.mark.parametrize("cle", ["variables", "metriques", "exemples", "bilan"])
+def test_metadonnees_incompletes(tmp_path, cle):
+    """Une clé manquante est signalée au chargement, avant toute construction de l'interface."""
+    shutil.copy(os.path.join(DOSSIER_MODELES, "modele.joblib"), tmp_path)
+    meta = lire_json(os.path.join(DOSSIER_MODELES, "metadonnees.json"))
+    del meta[cle]
+    (tmp_path / "metadonnees.json").write_text(json.dumps(meta), encoding="utf-8")
+    with pytest.raises(ModeleError):
+        Modele(str(tmp_path)).charger()

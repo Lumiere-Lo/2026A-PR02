@@ -61,6 +61,23 @@ class Modele:
             variables = creer_variables(meta["variables"])
             if [v.nom for v in variables] != meta["colonnes"]:
                 raise ModeleError("Les colonnes du modèle sont incohérentes.")
+            # Les informations nécessaires à l'écran sont vérifiées avant de l'afficher.
+            for cle in ["metriques", "reference"]:
+                for nom in ["f1", "precision", "rappel", "exactitude"]:
+                    if not 0 <= float(meta[cle][nom]) <= 1:
+                        raise ModeleError("Une métrique des métadonnées est invalide.")
+                matrice = meta[cle]["confusion"]
+                if len(matrice) != 2 or any(len(ligne) != 2 for ligne in matrice):
+                    raise ModeleError("La matrice de confusion est invalide.")
+            for nom in ["courant", "panne"]:
+                valider_formulaire(variables, meta["exemples"][nom])
+            for d in meta["variables"]:
+                if "defaut" not in d or "aide" not in d:
+                    raise ModeleError("Un champ de l'interface est incomplet.")
+            if (meta["bilan"]["lignes_conservees"] < 1 or meta["partition"]["entrainement"] < 1
+                    or meta["partition"]["test"] < 1 or not isinstance(meta["limites"], list)
+                    or set(meta["importances"]) != set(meta["colonnes"])):
+                raise ModeleError("Les informations du modèle sont incomplètes.")
             # On ne charge que l'artefact produit par ce projet, jamais un fichier utilisateur.
             with open(fichier, "rb") as flux:
                 pipeline = joblib.load(flux)
