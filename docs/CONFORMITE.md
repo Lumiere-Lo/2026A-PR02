@@ -33,13 +33,13 @@ Cette grille distingue les livrables techniques préparés des validations et co
 | NumPy vectorisé | `f1_numpy`; masques et comparaison à scikit-learn |
 | Au moins deux graphiques | Exploration, importances et matrice de confusion |
 | Trois documentations officielles minimum | Liens pandas, scikit-learn et Streamlit dans le README |
-| Fiche de décisions et journal IA | `DECISIONS.md`; dix entrées dans `JOURNAL_IA.md`, avec vérifications ayant modifié des décisions |
-| Présentation et plan B | `docs/PRESENTATION.md`, `docs/DEMO_SECOURS.pdf`, résultats bruts dans `rapports/demo_verifiee.json` |
+| Fiche de décisions et journal IA | [Fiche de décisions](../DECISIONS.md) et [journal des vérifications](../JOURNAL_IA.md), y compris les corrections apportées après essai |
+| Présentation et plan B | [PowerPoint de quatre diapositives](Projet_2_Presentation.pptx), [déroulé de cinq minutes](PRESENTATION.md), [quatre captures réelles](captures/) et [PDF des résultats](DEMO_SECOURS.pdf) |
 
 ## Étapes qui demandent le vrai binôme
 
 1. **Obtenir et consigner les validations A, B, C et D.** L'énoncé demande C avant l'entraînement et D avant le codage. La préparation actuelle n'a pas ces validations; présenter cette situation à l'auxiliaire et appliquer ses demandes, sans antidater d'accord.
 2. **Compléter les noms et la collaboration Git réelle.** Le dépôt doit être partagé entre les deux membres, avec des contributions authentiques; aucun compte de coéquipier n'a été supposé ni invité.
-3. **Vérifier la démonstration sur l'ordinateur de présentation.** AppTest valide les interactions; il ne remplace pas un contrôle visuel en navigateur. Le PDF livré est un support statique de calculs réels, pas une capture. Pour respecter le format de plan B prévu dans l'énoncé, ajouter des captures réelles ou une courte vidéo de l'application.
+3. **Répéter sur l'ordinateur de présentation.** Les deux profils, trois saisies invalides et le téléchargement du CSV ont été vérifiés dans Chromium à partir d'une installation neuve sous Linux. Les [captures de secours](captures/) sont prêtes. Sur le PC Windows prévu pour l'oral, vérifier le lancement, la projection des diapositives et le passage au navigateur.
 4. **Répéter l'oral et comprendre le code.** Prévoir 5 minutes de présentation et 5 minutes de questions, avec une participation équilibrée. Le journal indique clairement l'assistance IA.
 5. **Contrôler la remise effective.** Vérifier le dépôt public, l'accès des membres, la CI verte sur le dernier commit et transmettre le lien selon les consignes du cours.

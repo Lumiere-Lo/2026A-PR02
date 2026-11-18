@@ -65,7 +65,7 @@ class Application:
         <div class="atelier-label">DONNÉES · MACHINES · APPRENTISSAGE</div>
         """, unsafe_allow_html=True)
         st.title("ATELIER")
-        st.write("Six mesures pour explorer un profil de panne simulée.")
+        st.write("Saisis cinq mesures et choisis la qualité du produit pour explorer un profil de panne simulée.")
         st.caption("Exercice pédagogique sur des données synthétiques. Aucune décision de maintenance réelle.")
         m = self._meta["metriques"]
         for colonne, titre, valeur in zip(st.columns(4),
@@ -170,8 +170,11 @@ class Application:
         vue = table.drop(columns=["modele_sha256"]).rename(columns={
             "date_utc": "Date (UTC)", "classe": "Panne (0/1)", "score_panne": "Score de panne"})
         st.dataframe(vue, hide_index=True, width="stretch")
-        st.download_button("Exporter l'historique CSV", table.to_csv(index=False).encode("utf-8-sig"),
-                           file_name="historique_atelier.csv", mime="text/csv")
+        st.download_button(
+            "Exporter l'historique CSV",
+            data=table.to_csv(index=False).encode("utf-8-sig"),
+            file_name="historique_atelier.csv", mime="text/csv", on_click="ignore",
+        )
 
     def afficher_modele(self) -> None:
         """Présente la référence, l'évaluation tenue à part et les limites pertinentes."""

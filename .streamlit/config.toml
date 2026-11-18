@@ -9,5 +9,9 @@ font = "sans serif"
 [browser]
 gatherUsageStats = false
 
+[runner]
+# Traiter les changements de champ en série pour garder l'export CSV disponible.
+fastReruns = false
+
 [server]
 headless = true

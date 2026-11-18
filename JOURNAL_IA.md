@@ -16,3 +16,10 @@
 | ChatGPT / Codex | Préparer la remise et la présentation | README, fiche de décisions, plan de démonstration et Git | Relecture par rapport au barème; vérification des tests et de l'installation locale | À compléter par la vraie relecture des deux membres, leurs contributions et les validations pédagogiques |
 
 Les liens de documentation consultés sont dans le README. Les tests ne garantissent pas l'absence de toute erreur; ils vérifient les contrats indiqués. Toute modification ultérieure doit ajouter sa propre entrée, sans inventer de validations ni de contributions humaines.
+
+## Contrôle du 18 novembre 2026
+
+| Outil | Ce qui a été demandé | Réponse / proposition reçue | Vérification faite | Décision |
+|---|---|---|---|---|
+| ChatGPT / Codex | Vérifier les chiffres et le PowerPoint | Comparer les diapositives à l'énoncé, aux données et au modèle livré | Les quatre diapositives ont été rendues et relues. Les 2 000 prédictions de test reproduisent les résultats annoncés, dont 51 pannes détectées, 17 manquées et 39 fausses alertes. | Conserver le diaporama et préciser dans le déroulé quand montrer le graphique Matplotlib original. |
+| ChatGPT / Codex | Répéter la démonstration et vérifier le projet | Installer le projet, exécuter les tests et faire le parcours dans Chromium | Les 50 tests passent. Après plusieurs saisies, l'export pouvait renvoyer une erreur 404. Les deux prédictions étaient toujours présentes sur disque. Après correction, le CSV téléchargé contient exactement ces deux essais, y compris après redémarrage. | Traiter les réexécutions Streamlit en série et télécharger le CSV sans relancer l'application. Ajouter quatre captures réelles au plan de secours. |

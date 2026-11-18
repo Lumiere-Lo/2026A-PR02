@@ -6,7 +6,7 @@ Projet 2 · INF1007 · Automne 2026
 
 Une application Python locale : saisir cinq mesures et une catégorie de produit, obtenir une classification et un score de panne, puis consulter ses essais. Elle utilise un modèle déjà entraîné sur **10 000 observations synthétiques**. Elle ne prédit pas le délai avant une panne et ne doit pas guider la maintenance d'une vraie machine.
 
-**Démarrage :** `python -m streamlit run main.py` après l'installation ci-dessous. Aucun téléchargement de données ni entraînement n'est nécessaire pour lancer l'application.
+Le jeu de données et le modèle entraîné sont inclus. Les [commandes de lancement](#installer-et-lancer) dépendent du système utilisé.
 
 ## Installer et lancer
 
@@ -15,44 +15,43 @@ Python **3.12** et Git sont recommandés. Le modèle sauvegardé nécessite la v
 ```bash
 git clone https://github.com/Lumiere-Lo/2026A-PR02.git
 cd 2026A-PR02
-python -m venv .venv
 ```
 
-Activer l'environnement sous Windows PowerShell :
+Sous Windows avec PowerShell, utiliser le lanceur `py` et le Python de l'environnement.
 
 ```powershell
-.venv\Scripts\Activate.ps1
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m streamlit run main.py
 ```
 
-Sous macOS ou Linux :
+Sous macOS ou Linux avec Python 3.12 installé, lancer les commandes suivantes.
 
 ```bash
+python3.12 -m venv .venv
 source .venv/bin/activate
-```
-
-Puis, sur les deux plateformes :
-
-```bash
 python -m pip install -r requirements.txt
 python -m streamlit run main.py
 ```
 
-Ouvrir l'adresse locale affichée par Streamlit, généralement `http://localhost:8501`. Pour arrêter, utiliser `Ctrl+C` dans le terminal. Si PowerShell empêche l'activation, appeler directement `.venv\Scripts\python.exe` à la place de `python`; il n'est pas nécessaire de modifier la politique de sécurité.
+Ouvrir l'adresse locale affichée par Streamlit, généralement `http://localhost:8501`. Pour arrêter l'application, utiliser `Ctrl+C` dans le terminal.
+
+Pour les commandes de test et de reproduction plus bas, `python` désigne le Python de cet environnement. Sous PowerShell, utiliser `.\.venv\Scripts\python.exe` à sa place.
 
 ## Essayer l'application
 
 1. Dans **Prédiction**, cliquer sur **Exemple courant**, puis **Prédire** : aucune panne simulée détectée, score d'environ **6,6 %**.
 2. Cliquer sur **Exemple de panne**, puis **Prédire** : profil de panne simulée détecté, score d'environ **89,2 %**.
-3. Remplacer une température par `abc` : l'application explique l'erreur; elle n'enregistre pas de prédiction invalide.
+3. Remplacer une température par `abc`, puis cliquer sur **Prédire**. L'application indique que la saisie doit être numérique. L'historique contient toujours les deux essais valides.
 4. Consulter **Historique** et exporter le CSV. **Modèle et données** présente la référence, les résultats et les limites.
 
 Les champs proviennent du JSON du modèle. Les bornes sont inclusives et correspondent aux valeurs observées dans l'entraînement. Point et virgule décimale sont acceptés. La vitesse et l'usure exigent des entiers. Les températures sont en **kelvins**, le couple en **N·m**. Toute modification des champs efface le résultat précédent pour éviter de l'associer aux nouvelles saisies.
 
 L'historique est créé dans `historique/predictions.csv` avec l'heure UTC et l'empreinte du modèle. Il reste local et est ignoré par Git. Une erreur d'écriture est signalée même si la prédiction a pu être calculée.
 
-[Maquette de l'interface](docs/maquette.svg) · [Démonstration de secours, PDF](docs/DEMO_SECOURS.pdf) · [Déroulé de l'oral](docs/PRESENTATION.md)
+[PowerPoint pour l'oral](docs/Projet_2_Presentation.pptx) · [Captures de la démonstration](docs/captures) · [Déroulé de l'oral](docs/PRESENTATION.md)
 
-Le PDF de secours contient des calculs exécutés sur le modèle livré. C'est un support statique, **pas une capture d'écran**. Les comportements de l'interface sont testés avec Streamlit AppTest; une vérification visuelle en navigateur reste à réaliser sur l'ordinateur de présentation.
+Les captures montrent l'application en fonctionnement. Le [PDF de secours](docs/DEMO_SECOURS.pdf) détaille les résultats des deux profils. La [maquette](docs/maquette.svg) décrit l'interface proposée pour la validation D.
 
 ## Données et préparation
 

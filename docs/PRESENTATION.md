@@ -1,22 +1,22 @@
 # Présentation - 5 minutes d'exposé, puis 5 minutes de questions
 
-Les noms et le partage ci-dessous sont à décider par le vrai binôme. Les diapositives sont facultatives; la démonstration en direct reste obligatoire.
+Le [PowerPoint](Projet_2_Presentation.pptx) contient quatre diapositives. Les deux membres se répartissent les rôles A et B. Le temps de démonstration fait partie des cinq minutes.
 
 | Temps | Personne proposée | Contenu et action |
 |---|---|---|
-| 0:00-0:45 | Membre A | Montrer ATELIER : saisir six caractéristiques pour reconnaître un profil de panne simulée. Présenter AI4I, 10 000 lignes, 5 nombres et 1 catégorie, licence CC BY 4.0. |
-| 0:45-1:45 | Membre A | Montrer `rapports/exploration.png` et l'onglet Modèle. Expliquer les 339 pannes, la séparation 8 000/2 000, la référence F1=0 et la forêt F1≈0,646. 51 pannes détectées, 17 manquées et 39 fausses alertes. |
+| 0:00-0:45 | Membre A | Sur la diapo 1, présenter le problème et les six entrées. Montrer le [graphique Matplotlib enregistré](../rapports/exploration.png) ouvert à l'avance. Les barres comptent les observations et le nuage relie couple et vitesse. |
+| 0:45-1:45 | Membre A | Revenir à la diapo 2. Expliquer les 339 pannes sur 10 000, la séparation 8 000/2 000, la référence F1=0 et la forêt F1≈0,646. Sur le test, 51 pannes détectées, 17 manquées et 39 fausses alertes. |
 | 1:45-2:30 | Membre A | Dans Prédiction : cliquer Exemple courant, puis Prédire. Montrer le score non calibré et le graphique d'importances globales. |
 | 2:30-3:15 | Membre B | Cliquer Exemple de panne, puis Prédire. Remplacer une température par `abc`, puis Prédire : erreur claire. Montrer l'Historique et son export. |
-| 3:15-4:15 | Membre B | Montrer le diagramme du README. Expliquer `Variable.valider` redéfinie dans deux sous-classes, et la composition de l'application. Défendre l'exclusion des indicateurs de panne. |
+| 3:15-4:15 | Membre B | Sur la diapo 3, suivre le clic depuis `interface.py` vers `modele.py`. Les deux sous-classes de `variables.py` redéfinissent `valider`. `historique.py` enregistre le résultat. Défendre l'exclusion des indicateurs de panne. |
 | 4:15-5:00 | Membre B | Limites : données synthétiques, partage aléatoire, score non calibré, importance non causale. Présenter les vérifications du journal d'IA et une amélioration : validation temporelle, puis éventuelle calibration sur un ensemble distinct. |
 
 ## Préparer la démo
 
-1. Installer les dépendances et lancer `python -m streamlit run main.py` avant l'exposé.
-2. Ouvrir les onglets du navigateur et `rapports/exploration.png`; fermer les autres applications inutiles.
+1. Suivre les [commandes de lancement pour Windows, macOS ou Linux](../README.md#installer-et-lancer) avant l'exposé.
+2. Ouvrir le PowerPoint, le graphique Matplotlib et l'onglet Prédiction.
 3. Essayer les deux profils et la saisie invalide. Ne pas réentraîner pendant la présentation.
-4. Ouvrir [DEMO_SECOURS.pdf](DEMO_SECOURS.pdf) hors ligne : deux profils, scores calculés, erreur de saisie, vérification de l'historique et graphique. Ce support statique n'est pas une capture de l'application et ne remplace pas la démonstration en direct. Le binôme peut le compléter par trois captures réelles sur son ordinateur : résultat courant, saisie invalide et historique.
+4. Garder les captures du navigateur ouvertes hors ligne en cas de panne de la démo. Dans l'ordre, elles montrent le [profil courant et son graphique](captures/01-courant.png), le [profil de panne](captures/02-panne.png), la [saisie invalide](captures/03-saisie-invalide.png) et les [deux essais enregistrés](captures/04-historique.png). Le [PDF de secours](DEMO_SECOURS.pdf) fournit le détail des calculs.
 5. Répéter avec un chronomètre et ajuster pour 5 minutes, sans lire tout le README.
 
 ## Questions à savoir expliquer
