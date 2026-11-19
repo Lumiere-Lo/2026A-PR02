@@ -163,12 +163,14 @@ Le générateur recalcule les deux exemples, vérifie une saisie invalide et un 
 
 ## Documents et travail du binôme
 
+Le binôme utilise les comptes GitHub `Lumiere-Lo` et `Wassim1107`.
+
 - [DECISIONS.md](DECISIONS.md) : choix, alternatives et validations pédagogiques à consigner.
 - [JOURNAL_IA.md](JOURNAL_IA.md) : recours important à l'IA, vérifications et décisions modifiées.
 - [Grille de conformité](docs/CONFORMITE.md) : emplacement de chaque exigence et éléments restant à faire.
 - [Présentation](docs/PRESENTATION.md) et [support de secours](docs/DEMO_SECOURS.pdf).
 
-Les validations de l'auxiliaire **A, B, C et D ne sont pas acquises**. Le code préparé ne remplace pas ces étapes. Le binôme doit faire valider les choix, effectuer ses contributions réelles et sa relecture, inscrire les deux noms et préparer l'oral. Les commits de préparation par Codex ne sont pas présentés comme des contributions des deux étudiants.
+La [fiche de décisions](DECISIONS.md) indique encore « À faire » pour les validations A, B, C et D. Les deux membres y consignent les réponses reçues de l'auxiliaire et leurs dates réelles. L'historique Git doit refléter les contributions de chacun. Le journal d'IA documente le travail de préparation assisté.
 
 ## Références officielles
 

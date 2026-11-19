@@ -39,7 +39,7 @@ Cette grille distingue les livrables techniques préparés des validations et co
 ## Étapes qui demandent le vrai binôme
 
 1. **Obtenir et consigner les validations A, B, C et D.** L'énoncé demande C avant l'entraînement et D avant le codage. La préparation actuelle n'a pas ces validations; présenter cette situation à l'auxiliaire et appliquer ses demandes, sans antidater d'accord.
-2. **Compléter les noms et la collaboration Git réelle.** Le dépôt doit être partagé entre les deux membres, avec des contributions authentiques; aucun compte de coéquipier n'a été supposé ni invité.
+2. **Documenter la collaboration Git.** `Wassim1107` a été invité le 18 novembre 2026. GitHub confirme que ce compte dispose du droit d'écriture sur le dépôt. L'historique doit refléter le travail réalisé par chaque membre.
 3. **Répéter sur l'ordinateur de présentation.** Les deux profils, trois saisies invalides et le téléchargement du CSV ont été vérifiés dans Chromium à partir d'une installation neuve sous Linux. Les [captures de secours](captures/) sont prêtes. Sur le PC Windows prévu pour l'oral, vérifier le lancement, la projection des diapositives et le passage au navigateur.
 4. **Répéter l'oral et comprendre le code.** Prévoir 5 minutes de présentation et 5 minutes de questions, avec une participation équilibrée. Le journal indique clairement l'assistance IA.
 5. **Contrôler la remise effective.** Vérifier le dépôt public, l'accès des membres, la CI verte sur le dernier commit et transmettre le lien selon les consignes du cours.

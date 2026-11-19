@@ -1,10 +1,10 @@
 # Présentation - 5 minutes d'exposé, puis 5 minutes de questions
 
-Le [PowerPoint](Projet_2_Presentation.pptx) contient quatre diapositives. Les deux membres se répartissent les rôles A et B. Le temps de démonstration fait partie des cinq minutes.
+Le [PowerPoint](Projet_2_Presentation.pptx) contient quatre diapositives. Pour le 19 novembre, la répartition proposée est `Lumiere-Lo` au rôle A, puis `Wassim1107` au rôle B. Le changement de présentateur se fait à 2:30, dans le navigateur. La démonstration fait partie des cinq minutes.
 
 | Temps | Personne proposée | Contenu et action |
 |---|---|---|
-| 0:00-0:45 | Membre A | Sur la diapo 1, présenter le problème et les six entrées. Montrer le [graphique Matplotlib enregistré](../rapports/exploration.png) ouvert à l'avance. Les barres comptent les observations et le nuage relie couple et vitesse. |
+| 0:00-0:45 | Membre A | Sur la diapo 1, présenter le problème et les six entrées. Montrer le [graphique Matplotlib enregistré](../rapports/exploration.png) ouvert à l'avance. « À gauche, on compte 339 pannes sur 10 000 observations. À droite, chaque point représente une observation, avec la vitesse en abscisse et le couple en ordonnée. » |
 | 0:45-1:45 | Membre A | Revenir à la diapo 2. Expliquer les 339 pannes sur 10 000, la séparation 8 000/2 000, la référence F1=0 et la forêt F1≈0,646. Sur le test, 51 pannes détectées, 17 manquées et 39 fausses alertes. |
 | 1:45-2:30 | Membre A | Dans Prédiction : cliquer Exemple courant, puis Prédire. Montrer le score non calibré et le graphique d'importances globales. |
 | 2:30-3:15 | Membre B | Cliquer Exemple de panne, puis Prédire. Remplacer une température par `abc`, puis Prédire : erreur claire. Montrer l'Historique et son export. |
