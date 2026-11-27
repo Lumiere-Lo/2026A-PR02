@@ -4,9 +4,9 @@ Projet 2 · INF1007 · Automne 2026
 
 [![Tests Python](https://github.com/Lumiere-Lo/2026A-PR02/actions/workflows/tests.yml/badge.svg)](https://github.com/Lumiere-Lo/2026A-PR02/actions/workflows/tests.yml)
 
-Une application Python locale : saisir cinq mesures et une catégorie de produit, obtenir une classification et un score de panne, puis consulter ses essais. Elle utilise un modèle déjà entraîné sur **10 000 observations synthétiques**. Elle ne prédit pas le délai avant une panne et ne doit pas guider la maintenance d'une vraie machine.
+ATELIER classe un profil de machine à partir de cinq mesures et du type de produit. Par exemple, on peut entrer la température, le couple et l’usure d’un outil, puis voir si la forêt aléatoire signale une panne. L’application affiche aussi le score du modèle et garde les essais dans un historique local.
 
-Le jeu de données et le modèle entraîné sont inclus. Les [commandes de lancement](#installer-et-lancer) dépendent du système utilisé.
+Le jeu AI4I contient **10 000 observations synthétiques**. La forêt a appris sur **8 000** d’entre elles. Les **2 000** autres ont servi à vérifier ses prédictions. Le modèle et les données sont inclus dans le dépôt. L’application tourne sur l’ordinateur et sert à étudier ces pannes simulées.
 
 ## Installer et lancer
 
@@ -40,10 +40,12 @@ Pour les commandes de test et de reproduction plus bas, `python` désigne le Pyt
 
 ## Essayer l'application
 
-1. Dans **Prédiction**, cliquer sur **Exemple courant**, puis **Prédire** : aucune panne simulée détectée, score d'environ **6,6 %**.
-2. Cliquer sur **Exemple de panne**, puis **Prédire** : profil de panne simulée détecté, score d'environ **89,2 %**.
-3. Remplacer une température par `abc`, puis cliquer sur **Prédire**. L'application indique que la saisie doit être numérique. L'historique contient toujours les deux essais valides.
-4. Consulter **Historique** et exporter le CSV. **Modèle et données** présente la référence, les résultats et les limites.
+1. Dans **Prédiction**, choisir **Exemple courant**, puis **Prédire**. Le modèle classe ce profil « Aucune panne simulée détectée » et lui donne un score de panne de **6,6 %**.
+2. Refaire l’essai avec **Exemple de panne**. Le score passe à **89,2 %** et le modèle signale une panne.
+3. Entrer `abc` à la place de la température et cliquer sur **Prédire**. Un message indique quel champ corriger. Cet essai ne crée aucune ligne dans l’historique.
+4. Ouvrir **Historique** pour consulter ou exporter les essais. L’onglet **Modèle et données** affiche la matrice de confusion sur les 2 000 observations de test.
+
+Le score de panne concerne la saisie affichée. Quant à la fiabilité du modèle, on la mesure sur les 2 000 observations de test ci-dessous. Un score de 6,6 % ne permet pas d’annoncer une probabilité de panne réelle dans l’atelier.
 
 Les champs proviennent du JSON du modèle. Les bornes sont inclusives et correspondent aux valeurs observées dans l'entraînement. Point et virgule décimale sont acceptés. La vitesse et l'usure exigent des entiers. Les températures sont en **kelvins**, le couple en **N·m**. Toute modification des champs efface le résultat précédent pour éviter de l'associer aux nouvelles saisies.
 
@@ -64,11 +66,11 @@ Les captures montrent l'application en fonctionnement. Le [PDF de secours](docs/
 | Cible | `Machine failure` : 0 sans panne, 1 panne |
 | Exclues | `UDI`, `Product ID` et les indicateurs de panne `TWF`, `HDF`, `PWF`, `OSF`, `RNF` |
 
-Les identifiants ne décrivent pas les mesures utiles. Les cinq indicateurs de panne révèlent des événements liés à la cible : les utiliser comme entrées introduirait une fuite d'information.
+Le numéro de ligne et l’identifiant de produit permettent de retrouver une observation. Ils sont exclus des entrées. Les cinq colonnes de types de panne donneraient au modèle une partie de la réponse qu’il doit trouver.
 
-Pandas vérifie les colonnes, convertit les nombres et examine les types, valeurs manquantes, doublons et valeurs atypiques. Le CSV livré contient **0 valeur manquante, 0 doublon complet et 0 ligne retirée**. Il contient 9 661 cas sans panne et 339 pannes. Les catégories réelles sont L=6 000, M=2 997, H=1 003.
+À la lecture du CSV, pandas retrouve **9 661 observations sans panne et 339 avec panne**. Les trois catégories contiennent 6 000 produits L, 2 997 M et 1 003 H. Le fichier livré ne contient ni valeur manquante ni ligne entièrement dupliquée. Les 10 000 lignes sont conservées.
 
-La règle d'exploration de Tukey (1,5 × écart interquartile) signale 418 valeurs de vitesse et 69 valeurs de couple; elles sont **conservées**, car une observation extrême mais physiquement possible peut décrire une panne. Les autres mesures ne présentent pas de valeur atypique selon cette règle. Les lignes incomplètes ou non finies seraient retirées et comptabilisées; une catégorie, cible ou mesure physique incohérente provoque une erreur explicite. Aucune imputation n'est nécessaire ici.
+La règle de Tukey (1,5 fois l’écart interquartile) signale 418 vitesses et 69 couples atypiques. Ces mesures restent plausibles. Les retirer aurait risqué d’effacer des conditions de panne. Le détail des contrôles et les types de colonnes figurent dans [les métadonnées](modeles/metadonnees.json).
 
 ![Répartition des classes et relation entre couple et vitesse](rapports/exploration.png)
 
@@ -92,9 +94,9 @@ Le F1 est la métrique principale parce que l'exactitude seule masque la classe 
 | Sans panne | 1 893 | 39 |
 | Panne | 17 | 51 |
 
-Les valeurs exactes sont dans `modeles/metadonnees.json`. Les indices train/test sont dans `rapports/partition.json`; les résultats ligne par ligne dans `rapports/predictions_test.csv`. Les tests recalculent le F1 et la confusion à partir de ces prédictions et vérifient qu'un nouvel entraînement reproduit les sorties.
+Pour vérifier une prédiction, ouvrir [les résultats du test](rapports/predictions_test.csv). `index_source` donne la position de la ligne dans le CSV d’origine (comptée à partir de 0, en excluant l’en-tête). `reel` est la réponse du jeu de données et `predit` la réponse de la forêt. Les [indices de séparation](rapports/partition.json) indiquent quelles lignes ont servi à l’entraînement et au test. Les tests automatisés recalculent le F1 et la matrice de confusion et vérifient qu’un nouvel entraînement redonne les mêmes prédictions.
 
-**Limites :** données synthétiques, pas de validation industrielle; partage aléatoire d'une même série, pas de validation chronologique; score `predict_proba` non calibré; importances globales de la forêt, sans preuve causale ni explication exacte d'une prédiction individuelle. Les profils de démonstration proviennent de l'entraînement et ne constituent pas une évaluation indépendante.
+**Limites.** L’évaluation porte sur un partage aléatoire du même jeu synthétique. Elle ne mesure pas les performances sur une autre machine ni sur des relevés futurs. Les exemples de l’interface viennent de l’entraînement. Le graphique d’importance décrit l’ensemble de la forêt et le score individuel reste non calibré.
 
 ## Organisation du code
 
@@ -125,13 +127,13 @@ classDiagram
     Application *-- Historique : utilise
 ```
 
-Les classes possèdent des constructeurs et des attributs protégés (`_nom`, `_pipeline`, etc.). `Variable` utilise `ABC` et `@abstractmethod`; les deux sous-classes appellent `super().__init__` et redéfinissent `valider`. `valider_formulaire` appelle cette méthode sans choisir lui-même le type : c'est le polymorphisme. Les propriétés exposent certains attributs sans affectation directe. `Prediction.__str__` et `Variable.__str__` donnent une représentation lisible. `Application` compose le modèle et l'historique; `Modele` contient ses validateurs.
+Quand on clique sur **Prédire**, `Application` recueille les saisies et `Modele.predire` appelle `valider_formulaire`. Chaque champ répond à `valider` à sa façon. Une vitesse doit être entière et dans les bornes, alors qu’un type doit appartenir aux catégories L, M ou H. En cas d’erreur, l’interface affiche le nom du champ. Si les valeurs sont valides, la forêt les classe et `Historique.ajouter` enregistre le résultat.
 
-Les exceptions `DonneeInvalideError`, `FichierProjetError` et `ModeleError` dérivent de `ProjetError`. Les contrôles utilisent `raise`, puis l'interface intercepte les erreurs prévues pour afficher un message. Les fichiers sont ouverts avec `with`; les chemins utilisent `os.path` et leur existence est vérifiée avant lecture. Seul le modèle fourni et de confiance doit être chargé : un fichier joblib inconnu n'est pas une entrée utilisateur autorisée.
+`Variable` est la classe abstraite commune aux deux types de champs. `Modele` contient les validateurs et `Application` utilise le modèle et l’historique. `Prediction.__str__` transforme la classe prédite en libellé lisible.
 
-**Outil de fonctions avancé :** dans `figure_importances`, `sorted(..., key=lambda element: element[1])` utilise une fonction anonyme pour trier les couples nom/importance selon leur valeur. `@st.cache_resource` conserve aussi le modèle entre les réaffichages; la date de modification des artefacts invalide ce cache.
+**Fonctions avancées.** Dans `figure_importances`, `sorted(..., key=lambda element: element[1])` classe les couples (variable, importance) d’après leur deuxième valeur. Les barres du graphique suivent donc l’ordre des importances. Le modèle est gardé en mémoire entre les affichages avec `@st.cache_resource`.
 
-**Calcul vectorisé :** `f1_numpy` crée des masques NumPy pour TP, FP et FN, puis calcule `2*TP / (2*TP + FP + FN)`, sans boucle sur les observations. Le dénominateur nul donne 0. Le résultat est comparé à scikit-learn avec `pytest.approx`.
+**Calcul NumPy.** `f1_numpy` compte les vrais positifs, faux positifs et faux négatifs avec trois masques. Sur le test, cela donne `2 × 51 / (2 × 51 + 39 + 17)`, soit **0,6456**. Un test compare le résultat à celui de scikit-learn avec `pytest.approx`.
 
 ## Tests et reproduction
 
@@ -140,11 +142,9 @@ python -m coverage run -m pytest -q
 python -m coverage report
 ```
 
-Résultat local vérifié dans un environnement Python 3.12 vierge : **50 tests réussis** et **90,5 % de couverture combinant lignes et branches** sur la logique de `src/`. `src/interface.py` et `src/__init__.py` sont exclus de cette mesure. L'interface possède ses propres tests AppTest; ce pourcentage ne représente donc pas toute l'application.
+Sous Python 3.12, **50 tests passent**. La couverture de la logique de `src/` est de **90,5 %** (lignes et branches). La configuration exclut `src/interface.py` et `src/__init__.py` de ce calcul. Les parcours de l’interface sont testés séparément avec AppTest.
 
-Les tests couvrent notamment : saisies normales et aux bornes; vide, texte, NaN, infini et entier fractionnaire; `pytest.raises` et `pytest.approx`; absence ou corruption de fichiers; historique persistant; séparation disjointe; métriques recalculées; réentraînement reproductible; profils de démonstration; saisie invalide sans ajout à l'historique; effacement d'un résultat périmé; modèle absent sans traceback utilisateur.
-
-La CI [Tests Python](https://github.com/Lumiere-Lo/2026A-PR02/actions/workflows/tests.yml) exécute les tests sur Python 3.12 à chaque push et pull request. Son badge indique l'état effectivement observé par GitHub; un succès local ne remplace pas le contrôle du dernier commit distant.
+Les tests couvrent entre autres les bornes de saisie, la virgule décimale, les fichiers absents, les deux profils de démonstration et la sauvegarde de l’historique. Ils vérifient aussi que les lignes d’entraînement et de test sont disjointes et qu’un nouvel entraînement reproduit les prédictions livrées. [Exécutions GitHub Actions](https://github.com/Lumiere-Lo/2026A-PR02/actions/workflows/tests.yml)
 
 Pour régénérer les artefacts, depuis la racine :
 
@@ -161,16 +161,14 @@ python scripts/generer_plan_b.py
 
 Le générateur recalcule les deux exemples, vérifie une saisie invalide et un historique temporaire, puis écrit le PDF, `rapports/demo_verifiee.json` et `rapports/importances.png`.
 
-## Documents et travail du binôme
+## Documents du projet
 
-Le binôme utilise les comptes GitHub `Lumiere-Lo` et `Wassim1107`.
+Le binôme est formé de `Lumiere-Lo` et `Wassim1107`.
 
-- [DECISIONS.md](DECISIONS.md) : choix, alternatives et validations pédagogiques à consigner.
-- [JOURNAL_IA.md](JOURNAL_IA.md) : recours important à l'IA, vérifications et décisions modifiées.
-- [Grille de conformité](docs/CONFORMITE.md) : emplacement de chaque exigence et éléments restant à faire.
-- [Présentation](docs/PRESENTATION.md) et [support de secours](docs/DEMO_SECOURS.pdf).
-
-La [fiche de décisions](DECISIONS.md) indique encore « À faire » pour les validations A, B, C et D. Les deux membres y consignent les réponses reçues de l'auxiliaire et leurs dates réelles. L'historique Git doit refléter les contributions de chacun. Le journal d'IA documente le travail de préparation assisté.
+- [Fiche de décisions et validations](DECISIONS.md)
+- [Journal d’utilisation de l’IA](JOURNAL_IA.md)
+- [Correspondance avec les exigences de l’énoncé](docs/CONFORMITE.md)
+- [Présentation](docs/Projet_2_Presentation.pptx) et [support de démonstration](docs/DEMO_SECOURS.pdf)
 
 ## Références officielles
 

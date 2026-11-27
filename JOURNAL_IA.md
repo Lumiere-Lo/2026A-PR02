@@ -1,6 +1,8 @@
 # Journal d'utilisation de l'IA
 
-**Outil : ChatGPT / Codex. Date : 11 novembre 2026.** Le développement initial, les tests et la documentation ont été produits avec une assistance IA importante. Ce journal décrit les vérifications effectuées pendant cette préparation. Il ne prétend pas que les étudiants ont déjà relu le code, rencontré l'auxiliaire ou réalisé les contributions Git attendues.
+## 11 novembre 2026
+
+ChatGPT / Codex a servi à produire la première version du code, des tests et de la documentation à partir de l’énoncé. Les entrées ci-dessous précisent les propositions utilisées, les vérifications effectuées et les points qui ont changé après un essai.
 
 | Outil | Ce qui a été demandé | Réponse / proposition reçue | Vérification faite | Décision |
 |---|---|---|---|---|
@@ -15,7 +17,7 @@
 | ChatGPT / Codex | Rendre l'application reproductible | Pipeline sauvegardé et exigences de versions | Tests de rechargement, empreinte du modèle, partition disjointe, réentraînement dans un dossier temporaire et comparaison des prédictions de test | Gardé; l'interface ne déclenche jamais l'entraînement |
 | ChatGPT / Codex | Préparer la remise et la présentation | README, fiche de décisions, plan de démonstration et Git | Relecture par rapport au barème; vérification des tests et de l'installation locale | À compléter par la vraie relecture des deux membres, leurs contributions et les validations pédagogiques |
 
-Les liens de documentation consultés sont dans le README. Les tests ne garantissent pas l'absence de toute erreur; ils vérifient les contrats indiqués. Toute modification ultérieure doit ajouter sa propre entrée, sans inventer de validations ni de contributions humaines.
+Les références de pandas, de scikit-learn et de Streamlit figurent dans le [README](README.md#références-officielles).
 
 ## Contrôle du 18 novembre 2026
 
@@ -24,3 +26,10 @@ Les liens de documentation consultés sont dans le README. Les tests ne garantis
 | ChatGPT / Codex | Vérifier les chiffres et le PowerPoint | Comparer les diapositives à l'énoncé, aux données et au modèle livré | Les quatre diapositives ont été rendues et relues. Les 2 000 prédictions de test reproduisent les résultats annoncés, dont 51 pannes détectées, 17 manquées et 39 fausses alertes. | Conserver le diaporama et préciser dans le déroulé quand montrer le graphique Matplotlib original. |
 | ChatGPT / Codex | Répéter la démonstration et vérifier le projet | Installer le projet, exécuter les tests et faire le parcours dans Chromium | Les 50 tests passent. Après plusieurs saisies, l'export pouvait renvoyer une erreur 404. Les deux prédictions étaient toujours présentes sur disque. Après correction, le CSV téléchargé contient exactement ces deux essais, y compris après redémarrage. | Traiter les réexécutions Streamlit en série et télécharger le CSV sans relancer l'application. Ajouter quatre captures réelles au plan de secours. |
 | ChatGPT / Codex | Finaliser le déroulé pour les deux membres | Réutiliser les quatre diapositives, le texte oral et le guide de code | Comparaison du minutage avec l'énoncé, du texte avec les résultats et des axes du graphique avec `figure_exploration`. | Préciser qui fait chaque moitié de la démo et à quel moment montrer le graphique enregistré. |
+
+## 26 novembre 2026 · Vérification de la remise
+
+| Outil | Ce qui a été demandé | Réponse ou proposition | Vérification faite | Décision |
+|---|---|---|---|---|
+| ChatGPT / Codex | Relire la documentation et contrôler les chiffres avant la remise | L’introduction du README présentait les 10 000 observations comme des données d’entraînement. | Les indices de `rapports/partition.json` donnent deux groupes disjoints de 8 000 et 2 000 lignes. Les 2 000 réponses de test ont été comparées au CSV source. La matrice donne 51 pannes détectées, 17 pannes manquées et 39 fausses alertes. | Corriger l’introduction et ajouter au test du rapport la comparaison ligne par ligne de `reel` avec la cible à `index_source` dans les données d’origine. |
+| ChatGPT / Codex | Vérifier ce qui se passe sur un clone neuf | Refaire l’installation Python 3.12 et le parcours utilisateur avec les dépendances du dépôt. | 50 tests réussis, couverture de la logique de 90,5 %. Dans Chromium, les deux profils ont donné 6,6 % et 89,2 %. Trois saisies invalides ont été refusées. Les deux graphiques étaient visibles et le CSV exporté contenait encore les deux essais après redémarrage. | Conserver le modèle livré et son interface. Documenter les résultats et les commandes vérifiées. |

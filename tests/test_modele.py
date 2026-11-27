@@ -70,6 +70,11 @@ def test_metriques_recalculees_depuis_predictions(modele):
     with open(os.path.join(DOSSIER_RAPPORTS, "predictions_test.csv"), encoding="utf-8") as fichier:
         sorties = pd.read_csv(fichier)
     meta = modele.metadonnees
+    indices = sorties["index_source"].tolist()
+    partition = lire_json(os.path.join(DOSSIER_RAPPORTS, "partition.json"))
+    assert sorted(indices) == sorted(partition["test"])
+    observations = JeuDeDonnees(CSV_DONNEES).charger()
+    np.testing.assert_array_equal(sorties["reel"], observations.loc[indices, CIBLE])
     assert len(sorties) == meta["partition"]["test"]
     assert f1_score(sorties.reel, sorties.predit) == pytest.approx(meta["metriques"]["f1"])
     assert confusion_matrix(sorties.reel, sorties.predit).tolist() == meta["metriques"]["confusion"]
