@@ -13,7 +13,7 @@ Les chemins ci-dessous permettent de retrouver le code, les résultats et les do
 | Séparation reproductible, référence et absence de fuite | Graine 42, stratification 80/20, DummyClassifier; exclusions des cibles auxiliaires, pipeline ajusté sur train; tests des indices disjoints |
 | Évaluation réservée au test | F1, précision, rappel, exactitude et confusion; `rapports/predictions_test.csv` |
 | Modèle et métadonnées persistés | `modeles/modele.joblib`, `modeles/metadonnees.json` : noms, catégories, bornes, résultats et empreintes |
-| Interface locale et maquette | `main.py`, `src/interface.py`, `docs/maquette.svg`; voir la validation D dans [la fiche de décisions](../DECISIONS.md) |
+| Interface locale et maquette | `main.py`, `src/interface.py`, `docs/maquette.svg`; voir le choix D dans [la fiche de décisions](../DECISIONS.md) |
 | Champs créés à partir du JSON | Boucle sur les descriptions de variables; textes numériques et choix catégoriel |
 | Vide, non numérique et hors plage | `VariableNumerique.valider` et tests paramétrés; messages sans traceback attendu |
 | Prédiction et score compréhensibles | Deux libellés français; score explicitement non calibré |
@@ -38,6 +38,7 @@ Les chemins ci-dessous permettent de retrouver le code, les résultats et les do
 
 ## Remise
 
-L’énoncé demande de déposer sur Moodle le [lien du dépôt public](https://github.com/Lumiere-Lo/2026A-PR02). Les validations pédagogiques sont consignées dans [DECISIONS.md](../DECISIONS.md). Le [journal d’utilisation de l’IA](../JOURNAL_IA.md) décrit notamment la vérification du 26 novembre sur un clone neuf.
+La page Moodle « Remise du projet 2 » demande deux éléments.
 
-Les comptes du binôme sont `Lumiere-Lo` et `Wassim1107`. GitHub confirme que `Wassim1107` dispose du droit d’écriture.
+1. Dans **Remises de fichiers**, déposer l’archive ZIP du projet.
+2. Dans **Texte en ligne**, coller le lien du dépôt public. [https://github.com/Lumiere-Lo/2026A-PR02](https://github.com/Lumiere-Lo/2026A-PR02)

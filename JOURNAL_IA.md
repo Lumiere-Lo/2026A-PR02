@@ -2,7 +2,7 @@
 
 ## 11 novembre 2026
 
-ChatGPT / Codex a servi à produire la première version du code, des tests et de la documentation à partir de l’énoncé. Les entrées ci-dessous précisent les propositions utilisées, les vérifications effectuées et les points qui ont changé après un essai.
+ChatGPT / Codex a servi à produire la première version du code, des tests et de la documentation à partir de l’énoncé.
 
 | Outil | Ce qui a été demandé | Réponse / proposition reçue | Vérification faite | Décision |
 |---|---|---|---|---|
@@ -15,7 +15,7 @@ ChatGPT / Codex a servi à produire la première version du code, des tests et d
 | ChatGPT / Codex | Construire une interface sans plantage sur les saisies | Validateurs numériques et catégoriels séparés de Streamlit | Tests : vide, texte, virgule décimale, bornes incluses, valeurs hors intervalle, NaN, infini, booléen et entier fractionnaire; tests fonctionnels AppTest | Gardé; le résultat précédent est effacé quand les champs changent |
 | ChatGPT / Codex | Afficher un pourcentage compréhensible | Utiliser `predict_proba` | Documentation RandomForestClassifier : agrégation de probabilités des arbres, sans calibration automatique; contexte synthétique | Modifié : intitulé « score de panne non calibré », sans promesse de probabilité réelle |
 | ChatGPT / Codex | Rendre l'application reproductible | Pipeline sauvegardé et exigences de versions | Tests de rechargement, empreinte du modèle, partition disjointe, réentraînement dans un dossier temporaire et comparaison des prédictions de test | Gardé; l'interface ne déclenche jamais l'entraînement |
-| ChatGPT / Codex | Préparer la remise et la présentation | README, fiche de décisions, plan de démonstration et Git | Relecture par rapport au barème; vérification des tests et de l'installation locale | À compléter par la vraie relecture des deux membres, leurs contributions et les validations pédagogiques |
+| ChatGPT / Codex | Préparer la remise et la présentation | README, fiche de décisions, plan de démonstration et Git | Comparaison avec le barème et essai de l’installation locale | À cette date, la relecture par les deux membres et les validations de l’auxiliaire restaient à confirmer. |
 
 Les références de pandas, de scikit-learn et de Streamlit figurent dans le [README](README.md#références-officielles).
 
@@ -33,3 +33,7 @@ Les références de pandas, de scikit-learn et de Streamlit figurent dans le [RE
 |---|---|---|---|---|
 | ChatGPT / Codex | Relire la documentation et contrôler les chiffres avant la remise | L’introduction du README présentait les 10 000 observations comme des données d’entraînement. | Les indices de `rapports/partition.json` donnent deux groupes disjoints de 8 000 et 2 000 lignes. Les 2 000 réponses de test ont été comparées au CSV source. La matrice donne 51 pannes détectées, 17 pannes manquées et 39 fausses alertes. | Corriger l’introduction et ajouter au test du rapport la comparaison ligne par ligne de `reel` avec la cible à `index_source` dans les données d’origine. |
 | ChatGPT / Codex | Vérifier ce qui se passe sur un clone neuf | Refaire l’installation Python 3.12 et le parcours utilisateur avec les dépendances du dépôt. | 50 tests réussis, couverture de la logique de 90,5 %. Dans Chromium, les deux profils ont donné 6,6 % et 89,2 %. Trois saisies invalides ont été refusées. Les deux graphiques étaient visibles et le CSV exporté contenait encore les deux essais après redémarrage. | Conserver le modèle livré et son interface. Documenter les résultats et les commandes vérifiées. |
+
+## 27 novembre 2026 · Archive de remise
+
+ChatGPT / Codex a aidé à relire les documents et à préparer le ZIP. La consigne affichée dans Moodle demande à la fois l’archive et le lien GitHub. Le README précise désormais comment lancer l’application après extraction.

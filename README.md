@@ -10,7 +10,11 @@ Le jeu AI4I contient **10 000 observations synthétiques**. La forêt a appris s
 
 ## Installer et lancer
 
-Python **3.12** et Git sont recommandés. Le modèle sauvegardé nécessite la version de scikit-learn fixée dans `requirements.txt`.
+Le projet utilise Python **3.12**. La version de scikit-learn qui permet de charger le modèle est fixée dans `requirements.txt`.
+
+Avec le ZIP de la remise, extraire le dossier `2026A-PR02` et l’ouvrir dans VS Code. Le terminal doit se trouver dans le dossier qui contient `main.py` et `requirements.txt`.
+
+Pour obtenir le même projet avec Git, utiliser les deux commandes suivantes.
 
 ```bash
 git clone https://github.com/Lumiere-Lo/2026A-PR02.git
@@ -47,7 +51,7 @@ Pour les commandes de test et de reproduction plus bas, `python` désigne le Pyt
 
 Le score de panne concerne la saisie affichée. Quant à la fiabilité du modèle, on la mesure sur les 2 000 observations de test ci-dessous. Un score de 6,6 % ne permet pas d’annoncer une probabilité de panne réelle dans l’atelier.
 
-Les champs proviennent du JSON du modèle. Les bornes sont inclusives et correspondent aux valeurs observées dans l'entraînement. Point et virgule décimale sont acceptés. La vitesse et l'usure exigent des entiers. Les températures sont en **kelvins**, le couple en **N·m**. Toute modification des champs efface le résultat précédent pour éviter de l'associer aux nouvelles saisies.
+Les champs utilisent les bornes observées à l’entraînement et enregistrées dans `modeles/metadonnees.json`. Les deux bornes sont incluses. Pour la température de l’air, on peut écrire `300,5` ou `300.5`. La vitesse et l’usure exigent des entiers. Les températures sont en **kelvins** et le couple en **N·m**. Modifier un champ efface le résultat précédent.
 
 L'historique est créé dans `historique/predictions.csv` avec l'heure UTC et l'empreinte du modèle. Il reste local et est ignoré par Git. Une erreur d'écriture est signalée même si la prédiction a pu être calculée.
 
